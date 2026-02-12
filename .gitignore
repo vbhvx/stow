@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data, caches, tool workspaces, logs
+.data/
+.codegraph/
+.taste-skill/
+.vitest/
+*.log
+.DS_Store
