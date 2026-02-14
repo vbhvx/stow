@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/*
+ * Stow design tokens.
+ * Colour comes from the subject: kraft-paper neutrals for the walls, stencil-black ink for text and the dark
+ * blocks, and one signal orange (a shipping label) for the single action on a screen. Green means "available".
+ * Red is only for denied, rejected and destructive. No gradients, no glow.
+ */
+:root {
+  --bg: #f5f2ea;
+  --surface: #fcfbf7;
+  --surface-2: #ece8dd;
+  --ink: #1c1a16;
+  --ink-2: #4a463d;
+  --muted: #6c675b;
+  --line: #dcd6c7;
+  --line-strong: #bfb8a4;
+  --accent: #a63d0f;
+  --accent-ink: #fffaf5;
+  --accent-soft: #f4dfd2;
+  --warn: #7a5200;
+  --warn-soft: #f1e2b8;
+  --deny: #a42a22;
+  --deny-soft: #f4d9d5;
+  --ok: #1f6b45;
+  --ok-soft: #d6e8dc;
+  --ring: #a63d0f;
+  --shadow: 0 1px 0 rgb(28 26 22 / 0.04), 0 8px 24px -12px rgb(28 26 22 / 0.2);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #151310; --surface: #1d1a16; --surface-2: #26221c; --ink: #efeae0; --ink-2: #c8c1b2; --muted: #9a9384;
+  --line: #332e26; --line-strong: #473f34; --accent: #f08a52; --accent-ink: #1a0d05; --accent-soft: #3a2216;
+  --warn: #e6b04a; --warn-soft: #3a2c0c; --deny: #f08a80; --deny-soft: #3d1b18; --ok: #6cc193; --ok-soft: #173325; --ring: #f08a52;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --bg: #151310; --surface: #1d1a16; --surface-2: #26221c; --ink: #efeae0; --ink-2: #c8c1b2; --muted: #9a9384;
+    --line: #332e26; --line-strong: #473f34; --accent: #f08a52; --accent-ink: #1a0d05; --accent-soft: #3a2216;
+    --warn: #e6b04a; --warn-soft: #3a2c0c; --deny: #f08a80; --deny-soft: #3d1b18; --ok: #6cc193; --ok-soft: #173325; --ring: #f08a52;
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-deny: var(--deny);
+  --color-deny-soft: var(--deny-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow-lift: var(--shadow);
+}
+
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; min-height: 100dvh; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.skip-link { position: absolute; left: 12px; top: -48px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; transition: top .15s; }
+.skip-link:focus { top: 12px; }
+
+/* Numbers in meters and tables line up. */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Meter fill patterns: state is carried by text and pattern, never colour alone. */
+.meter-fill-ok { background: var(--ok); }
+.meter-fill-warning { background: repeating-linear-gradient(135deg, var(--warn) 0 6px, color-mix(in srgb, var(--warn) 70%, var(--bg)) 6px 12px); }
+.meter-fill-full, .meter-fill-over { background: repeating-linear-gradient(135deg, var(--deny) 0 5px, color-mix(in srgb, var(--deny) 60%, var(--bg)) 5px 10px); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes tick-in { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+.tick-in { animation: tick-in .25s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Dialog + menu surfaces (Radix) */
+[data-state="open"].dlg-overlay { animation: fade .15s ease-out; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Grid and flex children may shrink below their content width; long code and tables scroll inside themselves. */
+@layer base {
+  .grid > *, .flex > * { min-width: 0; }
+  pre { max-width: 100%; }
+}
